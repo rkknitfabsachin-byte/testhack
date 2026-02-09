@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Sheet Data Viewer</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+th, td {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+th {
+  background: #222;
+  color: white;
+}
+</style>
+</head>
+<body>
+
+<h2>Sheet Data</h2>
+<p id="count"></p>
+<table id="table"></table>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbzThe1mUMWJynh7BonaPnz3KP4RR2IindKVQ1LPu77wmgxX4agknuR_41QwYH01QtvGOA/exec";
+
+fetch(API_URL)
+  .then(res => res.json())
+  .then(data => {
+    const table = document.getElementById("table");
+    const count = document.getElementById("count");
+
+    count.textContent = "Total Rows: " + data.rowCount;
+
+    let html = "<tr>";
+    data.headers.forEach(h => html += `<th>${h}</th>`);
+    html += "</tr>";
+
+    data.rows.forEach(row => {
+      html += "<tr>";
+      row.forEach(col => html += `<td>${col}</td>`);
+      html += "</tr>";
+    });
+
+    table.innerHTML = html;
+  });
+</script>
+
+</body>
+</html>
